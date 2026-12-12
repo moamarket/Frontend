@@ -57,7 +57,7 @@ function WritePage() {
         setStatus(post.status)
         setTitle(post.title)
         setContent(post.content)
-        setImages(post.images.map((image) => ({ url: image.url })))
+        setImages(post.images.map(({ imageKey, url }) => ({ imageKey, url })))
         setProducts(toRows(post.products))
         setLoaded(true)
       },
@@ -94,7 +94,8 @@ function WritePage() {
     const body = {
       title,
       content,
-      images,
+      // 사진 목록을 통째로 바꾸므로 기존 사진 키도 다시 보낸다 (03 문서 3장)
+      imageKeys: images.map((image) => image.imageKey),
       // 판매 중인 글은 상품을 빼고 보낸다. 보내면 서버가 409로 막는다 (D-37)
       products: productsLocked ? undefined : toRequestProducts(products),
     }

@@ -11,6 +11,8 @@ const REMOTE_SHIPPING_FEE = 6000
 let nextPostId = 2
 let nextProductId = 100
 let nextImageKey = 1
+// 올린 사진 키와 보여 줄 주소. 진짜로는 저장소에 파일이 있고 url은 서버가 키로 만든다
+const uploadedUrls = {}
 
 function wait(ms) {
   return new Promise((resolve) => setTimeout(resolve, ms))
@@ -70,7 +72,20 @@ export async function uploadImage(file) {
     throw httpError(400, '사진 한 장은 10MB까지예요')
   }
   // 가짜 서버라 파일을 브라우저 메모리 주소로만 보여 준다
-  return { imageKey: `fake-${nextImageKey++}`, url: URL.createObjectURL(file) }
+  const imageKey = `fake-${nextImageKey++}`
+  uploadedUrls[imageKey] = URL.createObjectURL(file)
+  return { imageKey, url: uploadedUrls[imageKey] }
+}
+
+// 키 목록 순서가 곧 사진 순서. 이미 글에 있던 키는 그 글의 주소를 그대로 쓴다
+function toImages(imageKeys, currentImages = []) {
+  return imageKeys.map((imageKey, index) => {
+    const current = currentImages.find((image) => image.imageKey === imageKey)
+    if (!current && !(imageKey in uploadedUrls)) {
+      throw httpError(400, '올리지 않은 사진이에요')
+    }
+    return { imageKey, url: current ? current.url : uploadedUrls[imageKey], sortOrder: index + 1 }
+  })
 }
 
 // GET /api/me/posts. 내 글만 최신순 (AC-14)
@@ -89,7 +104,7 @@ export async function fetchMyPost(me, postId) {
 }
 
 // POST /api/posts. DRAFT로 저장 (AC-1). 배송비는 서버가 채운다 (AC-2)
-export async function createPost(me, { title, content, images, products }) {
+export async function createPost(me, { title, content, imageKeys, products }) {
   await wait(FAKE_DELAY_MS)
   if (me.role !== 'SELLER') {
     throw httpError(403, '판매자만 글을 쓸 수 있어요')
@@ -103,7 +118,7 @@ export async function createPost(me, { title, content, images, products }) {
     status: 'DRAFT',
     openedAt: null,
     sellerNickname: me.nickname,
-    images: images.map((image, index) => ({ url: image.url, sortOrder: index + 1 })),
+    images: toImages(imageKeys),
     products: toProducts(products),
     shippingFee: SHIPPING_FEE,
     remoteShippingFee: REMOTE_SHIPPING_FEE,
@@ -112,7 +127,7 @@ export async function createPost(me, { title, content, images, products }) {
 }
 
 // PUT /api/posts/{postId}. 오픈 뒤 상품을 보내면 409 (D-37, Q-1 A)
-export async function updatePost(me, postId, { title, content, images, products }) {
+export async function updatePost(me, postId, { title, content, imageKeys, products }) {
   await wait(FAKE_DELAY_MS)
   const post = findMine(me, postId)
   if (products && post.status !== 'DRAFT') {
@@ -121,7 +136,7 @@ export async function updatePost(me, postId, { title, content, images, products 
   validate({ title, products: products ?? [] })
   post.title = title.trim()
   post.content = content
-  post.images = images.map((image, index) => ({ url: image.url, sortOrder: index + 1 }))
+  post.images = toImages(imageKeys, post.images)
   if (products) {
     post.products = toProducts(products)
   }
