@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import { Link } from 'react-router'
 import { useCountdown } from '../../hooks/useCountdown.js'
 import { formatPrice, formatRemaining } from '../../utils/format.js'
 import './claimCard.css'
@@ -80,7 +81,8 @@ function ClaimCard({ myClaim, product, serverOffsetMs, onReport }) {
 
       {/* D-24 문구 그대로. [입금완료] 바로 위에 고정 */}
       <p className="claim-address-notice">
-        배송지는 My의 기본 배송지로 설정됩니다. 배송지 변경을 원하실 경우, 입금완료 전에 수정해주세요!
+        배송지는 My의 기본 배송지로 설정됩니다. 배송지 변경을 원하실 경우, 입금완료 전에 수정해주세요!{' '}
+        <Link to="/my" className="claim-address-link">배송지 보기</Link>
       </p>
       {errorMessage && <p className="claim-error">{errorMessage}</p>}
       <button type="button" className="claim-report" disabled={timeOver || reporting} onClick={handleReport}>
