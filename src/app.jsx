@@ -2,6 +2,7 @@ import { createBrowserRouter, Navigate, RouterProvider } from 'react-router'
 import AuthProvider from './auth/authProvider.jsx'
 import AppLayout from './components/layout/appLayout.jsx'
 import CommentPage from './pages/commentPage.jsx'
+import LoginPage from './pages/loginPage.jsx'
 import MyPage from './pages/myPage.jsx'
 import PostPage from './pages/postPage.jsx'
 
@@ -14,6 +15,7 @@ const router = createBrowserRouter([
       { path: '/posts/:postId', element: <PostPage /> },
       { path: '/posts/:postId/comments', element: <CommentPage /> },
       { path: '/my', element: <MyPage /> },
+      { path: '/login', element: <LoginPage /> },
     ],
   },
 ])
