@@ -1,0 +1,88 @@
+.my-profile {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  border-bottom: 0.5rem solid var(--color-bg-page);
+  margin: 0 -1rem;
+  padding: 0 1rem 1rem;
+}
+
+.my-avatar {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 3rem;
+  height: 3rem;
+  border-radius: 50%;
+  background: var(--color-accent-soft);
+  color: var(--color-accent);
+  font-size: 1.25rem;
+  font-weight: 700;
+}
+
+.my-nickname {
+  margin: 0;
+  font-size: 1.0625rem;
+  font-weight: 700;
+}
+
+.my-role {
+  margin-left: 0.25rem;
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--color-accent);
+}
+
+.my-sub {
+  margin: 0.25rem 0 0;
+  font-size: 0.8125rem;
+  color: var(--color-text-sub);
+}
+
+.my-section {
+  padding-top: 1.25rem;
+}
+
+.my-section-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.my-section-title {
+  margin: 0;
+  font-size: 1rem;
+}
+
+.my-add {
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--color-accent);
+}
+
+.my-text {
+  margin: 0.5rem 0 0;
+  font-size: 0.9375rem;
+}
+
+.my-notice {
+  margin: 0.5rem 0 0;
+  padding: 0.625rem;
+  border-radius: 0.5rem;
+  background: var(--color-warning-soft);
+  font-size: 0.8125rem;
+  color: var(--color-warning);
+}
+
+.my-address-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.my-logout {
+  margin-top: 2rem;
+  font-size: 0.875rem;
+  color: var(--color-text-sub);
+  text-decoration: underline;
+}

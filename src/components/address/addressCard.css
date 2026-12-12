@@ -1,0 +1,47 @@
+.address-card {
+  padding: 1rem 0;
+  border-bottom: 0.0625rem solid var(--color-line);
+}
+
+.address-card-head {
+  display: flex;
+  align-items: center;
+  gap: 0.375rem;
+}
+
+.address-card-name {
+  font-weight: 700;
+}
+
+.address-card-default {
+  padding: 0.0625rem 0.375rem;
+  border-radius: 0.25rem;
+  background: var(--color-accent-soft);
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: var(--color-accent);
+}
+
+.address-card-text {
+  margin: 0.375rem 0 0;
+  font-size: 0.9375rem;
+  line-height: 1.5;
+}
+
+.address-card-sub {
+  margin: 0.125rem 0 0;
+  font-size: 0.8125rem;
+  color: var(--color-text-sub);
+}
+
+.address-card-actions {
+  display: flex;
+  gap: 1rem;
+  margin-top: 0.5rem;
+  font-size: 0.8125rem;
+  color: var(--color-text-sub);
+}
+
+.address-card-actions button:disabled {
+  opacity: 0.5;
+}

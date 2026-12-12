@@ -1,0 +1,28 @@
+.address-search {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.address-search-row {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.address-search-zip {
+  flex: 1;
+  min-width: 0;
+}
+
+.address-search-button {
+  padding: 0 1rem;
+  border: 0.0625rem solid var(--color-accent);
+  border-radius: 0.5rem;
+  color: var(--color-accent);
+  font-weight: 600;
+}
+
+.address-search-frame {
+  height: 28rem;
+  border: 0.0625rem solid var(--color-line);
+}
