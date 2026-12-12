@@ -15,6 +15,7 @@ function mergeComments(current, incoming) {
 // viewerNickname은 가짜 서버용. 진짜로는 서버가 세션 쿠키로 누가 보는지 안다
 export function useFeed(postId, viewerNickname) {
   const [comments, setComments] = useState([])
+  const [postStatus, setPostStatus] = useState(null)
   const [products, setProducts] = useState([])
   // 내 당첨의 입금 정보. 당첨자 본인에게만 온다 (05 문서 AC-1)
   const [myClaims, setMyClaims] = useState([])
@@ -38,6 +39,7 @@ export function useFeed(postId, viewerNickname) {
           lastCommentIdRef.current = Math.max(lastCommentIdRef.current, lastId)
           setComments((current) => mergeComments(current, feed.comments))
         }
+        setPostStatus(feed.postStatus)
         setProducts(feed.products)
         setMyClaims(feed.myClaims)
         setServerOffsetMs(Date.parse(feed.serverTime) - Date.now())
@@ -50,5 +52,5 @@ export function useFeed(postId, viewerNickname) {
 
   usePolling(refresh, POLLING_INTERVAL_MS)
 
-  return { comments, products, myClaims, serverOffsetMs, refresh }
+  return { postStatus, comments, products, myClaims, serverOffsetMs, refresh }
 }
