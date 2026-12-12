@@ -8,6 +8,7 @@ import CommentPage from './pages/commentPage.jsx'
 import LoginPage from './pages/loginPage.jsx'
 import MyPage from './pages/myPage.jsx'
 import PostPage from './pages/postPage.jsx'
+import SellerOrdersPage from './pages/sellerOrdersPage.jsx'
 import SellerPostsPage from './pages/sellerPostsPage.jsx'
 import SignupPage from './pages/signupPage.jsx'
 import WritePage from './pages/writePage.jsx'
@@ -32,6 +33,7 @@ const router = createBrowserRouter([
               { path: '/seller/posts', element: <SellerPostsPage /> },
               { path: '/seller/posts/new', element: <WritePage /> },
               { path: '/seller/posts/:postId/edit', element: <WritePage /> },
+              { path: '/seller/posts/:postId/orders', element: <SellerOrdersPage /> },
             ],
           },
         ],
