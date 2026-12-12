@@ -1,0 +1,23 @@
+/* 하단 고정 댓글 바에 마지막 내용이 가리지 않게 */
+.post-page {
+  padding-bottom: 5rem;
+}
+
+.post-content {
+  margin: 1.25rem 0 0;
+  font-size: 1rem;
+  line-height: 1.7;
+  white-space: pre-wrap;
+}
+
+.post-shipping {
+  margin: 0.75rem 0 0;
+  font-size: 0.8125rem;
+  color: var(--color-text-sub);
+}
+
+.post-missing {
+  padding: 3rem 0;
+  text-align: center;
+  color: var(--color-text-sub);
+}
