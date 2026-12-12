@@ -1,18 +1,20 @@
 import { useEffect, useRef } from 'react'
-import { useParams } from 'react-router'
+import { Link, useLocation, useParams } from 'react-router'
+import { useAuth } from '../auth/useAuth.js'
 import CommentInput from '../components/comment/commentInput.jsx'
 import CommentItem from '../components/comment/commentItem.jsx'
 import ClaimCard from '../components/deposit/claimCard.jsx'
 import { useFeed } from '../hooks/useFeed.js'
 import { postComment, reportDeposit } from '../mocks/feedServer.js'
-import { MY_NICKNAME } from '../mocks/me.js'
 import { postDetails } from '../mocks/postDetail.js'
 import './commentPage.css'
 
 // 네이버 블로그 댓글 전체 화면. 위에서 아래로 오래된 순, 입력창은 맨 아래 고정
 function CommentPage() {
   const { postId } = useParams()
-  const { comments, products, myClaims, serverOffsetMs, refresh } = useFeed(postId)
+  const { me } = useAuth()
+  const location = useLocation()
+  const { comments, products, myClaims, serverOffsetMs, refresh } = useFeed(postId, me?.nickname)
   // 상품 번호와 이름은 글 상세에서 찾는다 (myClaims에는 productId만 온다)
   const postProducts = postDetails[postId]?.products ?? []
   const scrollAfterSubmitRef = useRef(false)
@@ -30,7 +32,7 @@ function CommentPage() {
   }, [comments.length])
 
   const handleSubmit = async (content) => {
-    const result = await postComment(postId, MY_NICKNAME, content)
+    const result = await postComment(postId, me.nickname, content)
     if (result.won) {
       // 당첨이면 위쪽 입금 카드를 보여 준다
       window.scrollTo({ top: 0, behavior: 'smooth' })
@@ -69,7 +71,16 @@ function CommentPage() {
           />
         ))}
       </ul>
-      <CommentInput onSubmit={handleSubmit} />
+      {me ? (
+        <CommentInput onSubmit={handleSubmit} />
+      ) : (
+        // 글은 누구나 보지만 댓글은 로그인해야 단다. 로그인하면 이 화면으로 돌아온다
+        <div className="comment-login-bar">
+          <Link to={`/login?next=${encodeURIComponent(location.pathname)}`} className="comment-login-button">
+            로그인하고 댓글 달기
+          </Link>
+        </div>
+      )}
     </section>
   )
 }
