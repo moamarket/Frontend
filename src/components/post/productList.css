@@ -1,0 +1,73 @@
+.product-list {
+  margin-top: 1.5rem;
+  border: 0.0625rem solid var(--color-line);
+  border-radius: 0.5rem;
+}
+
+.product-list-title {
+  margin: 0;
+  padding: 0.75rem 1rem;
+  font-size: 0.9375rem;
+  border-bottom: 0.0625rem solid var(--color-line);
+}
+
+.product-list ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.product-row {
+  display: flex;
+  align-items: center;
+  gap: 0.625rem;
+  padding: 0.75rem 1rem;
+  font-size: 0.9375rem;
+}
+
+.product-row + .product-row {
+  border-top: 0.0625rem solid var(--color-line);
+}
+
+.product-no {
+  width: 1.5rem;
+  font-weight: 700;
+  color: var(--color-accent);
+}
+
+.product-name {
+  flex: 1;
+}
+
+.product-price {
+  font-weight: 600;
+}
+
+.product-status {
+  min-width: 3.5rem;
+  padding: 0.125rem 0.375rem;
+  border-radius: 0.25rem;
+  font-size: 0.75rem;
+  text-align: center;
+  color: var(--color-accent);
+  background: var(--color-accent-soft);
+}
+
+.product-reserved .product-status {
+  color: var(--color-warning);
+  background: var(--color-warning-soft);
+}
+
+.product-sold {
+  color: var(--color-text-sub);
+}
+
+.product-sold .product-name,
+.product-sold .product-price {
+  text-decoration: line-through;
+}
+
+.product-sold .product-status {
+  color: var(--color-text-sub);
+  background: var(--color-bg-page);
+}

@@ -8,6 +8,8 @@
   --color-bg: #ffffff;
   --color-bg-page: #f4f4f4;
   --color-danger: #e5484d;
+  --color-warning: #b25e09;
+  --color-warning-soft: #fff1e0;
 
   --max-width: 30rem;
   --top-bar-height: 3rem;
