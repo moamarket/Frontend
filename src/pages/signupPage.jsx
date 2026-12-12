@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { useNavigate, useSearchParams } from 'react-router'
 import { useAuth } from '../auth/useAuth.js'
+import AddressSearch from '../components/address/addressSearch.jsx'
 import { safeNextPath } from '../utils/redirect.js'
 import './signupPage.css'
 
@@ -98,8 +99,11 @@ function SignupPage() {
       <input className="form-input" type="tel" placeholder="전화번호 (010-1234-5678)" autoComplete="tel" value={form.phone} onChange={update('phone')} />
 
       <h2 className="form-section-title">기본 배송지</h2>
-      <input className="form-input" inputMode="numeric" placeholder="우편번호" autoComplete="postal-code" value={form.zipCode} onChange={update('zipCode')} />
-      <input className="form-input" placeholder="주소" autoComplete="address-line1" value={form.address1} onChange={update('address1')} />
+      <AddressSearch
+        zipCode={form.zipCode}
+        address1={form.address1}
+        onSelect={(found) => setForm((current) => ({ ...current, ...found }))}
+      />
       <input className="form-input" placeholder="상세주소" autoComplete="address-line2" value={form.address2} onChange={update('address2')} />
       <input className="form-input" placeholder="배송 요청사항 (선택)" value={form.deliveryNote} onChange={update('deliveryNote')} />
 
