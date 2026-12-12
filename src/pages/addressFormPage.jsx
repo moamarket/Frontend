@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react'
 import { useNavigate, useParams } from 'react-router'
 import { useAuth } from '../auth/useAuth.js'
 import AddressSearch from '../components/address/addressSearch.jsx'
-import * as addressServer from '../mocks/addressServer.js'
+import * as addressApi from '../api/addressApi.js'
 
 const EMPTY_FORM = {
   recipientName: '',
@@ -31,7 +31,7 @@ function AddressFormPage() {
       return
     }
     let ignore = false
-    addressServer.fetchAddress(me, addressId).then(
+    addressApi.fetchAddress(addressId).then(
       (address) => !ignore && setForm({ ...EMPTY_FORM, ...address }),
       (error) => !ignore && setErrorMessage(error.message),
     )
@@ -53,7 +53,7 @@ function AddressFormPage() {
     setErrorMessage('')
     const body = {
       recipientName: form.recipientName.trim(),
-      recipientPhone: form.recipientPhone.trim(),
+      recipientPhone: form.recipientPhone.replace(/\D/g, ''),
       zipCode: form.zipCode,
       address1: form.address1,
       address2: form.address2.trim(),
@@ -62,9 +62,9 @@ function AddressFormPage() {
     }
     try {
       if (isEdit) {
-        await addressServer.updateAddress(me, addressId, body)
+        await addressApi.updateAddress(addressId, body)
       } else {
-        await addressServer.addAddress(me, body)
+        await addressApi.addAddress(body)
       }
       navigate('/my', { replace: true })
     } catch (error) {
