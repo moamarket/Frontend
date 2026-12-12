@@ -2,9 +2,9 @@ import { useEffect, useRef, useState } from 'react'
 import { loadScript } from '../../utils/loadScript.js'
 import './addressSearch.css'
 
-const POSTCODE_SCRIPT = 'https://t1.daumcdn.net/mapjsapi/bundle/postcode/prod/postcode.v2.js'
+const POSTCODE_SCRIPT = 'https://t1.kakaocdn.net/mapjsapi/bundle/postcode/prod/postcode.v2.js'
 
-// 카카오 우편번호 서비스 (D-34, 배송지 Q-3 A). 우편번호가 정확해야 도서산간 배송비 판정이 맞다 (D-25, D-39).
+// 카카오 우편번호 서비스 (D-34, 배송지 Q-3 A). 스크립트 주소는 서비스 안내대로 kakaocdn (2026-12 daumcdn 종료 예정). 우편번호가 정확해야 도서산간 배송비 판정이 맞다 (D-25, D-39).
 // 인스타 인앱 브라우저는 팝업을 막는 경우가 많아 팝업 대신 화면 안에 펼친다(embed)
 function AddressSearch({ zipCode, address1, onSelect }) {
   const [open, setOpen] = useState(false)
