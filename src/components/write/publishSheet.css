@@ -1,0 +1,58 @@
+.publish-sheet-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 20;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  background: rgba(0, 0, 0, 0.4);
+}
+
+.publish-sheet {
+  width: 100%;
+  max-width: var(--max-width);
+  padding: 1.25rem 1rem calc(1rem + env(safe-area-inset-bottom));
+  border-radius: 1rem 1rem 0 0;
+  background: var(--color-bg);
+}
+
+.publish-sheet-title {
+  margin: 0 0 1rem;
+  font-size: 1.125rem;
+}
+
+.publish-sheet-info {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 0.5rem 1rem;
+  margin: 0;
+  font-size: 0.9375rem;
+}
+
+.publish-sheet-info dt {
+  color: var(--color-text-sub);
+}
+
+.publish-sheet-info dd {
+  margin: 0;
+}
+
+.publish-sheet-warning {
+  margin: 1rem 0;
+  padding: 0.625rem;
+  border-radius: 0.5rem;
+  background: var(--color-warning-soft);
+  font-size: 0.8125rem;
+  color: var(--color-warning);
+}
+
+.publish-sheet-button {
+  width: 100%;
+}
+
+.publish-sheet-cancel {
+  width: 100%;
+  margin-top: 0.5rem;
+  padding: 0.75rem;
+  color: var(--color-text-sub);
+}
