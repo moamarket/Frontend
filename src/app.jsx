@@ -1,6 +1,8 @@
 import { createBrowserRouter, Navigate, RouterProvider } from 'react-router'
 import AuthProvider from './auth/authProvider.jsx'
+import RequireLogin from './auth/requireLogin.jsx'
 import AppLayout from './components/layout/appLayout.jsx'
+import AddressFormPage from './pages/addressFormPage.jsx'
 import CommentPage from './pages/commentPage.jsx'
 import LoginPage from './pages/loginPage.jsx'
 import MyPage from './pages/myPage.jsx'
@@ -15,7 +17,14 @@ const router = createBrowserRouter([
       { path: '/', element: <Navigate to="/posts/1" replace /> },
       { path: '/posts/:postId', element: <PostPage /> },
       { path: '/posts/:postId/comments', element: <CommentPage /> },
-      { path: '/my', element: <MyPage /> },
+      {
+        element: <RequireLogin />,
+        children: [
+          { path: '/my', element: <MyPage /> },
+          { path: '/my/addresses/new', element: <AddressFormPage /> },
+          { path: '/my/addresses/:addressId/edit', element: <AddressFormPage /> },
+        ],
+      },
       { path: '/login', element: <LoginPage /> },
       { path: '/signup', element: <SignupPage /> },
     ],
