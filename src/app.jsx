@@ -5,6 +5,7 @@ import CommentPage from './pages/commentPage.jsx'
 import LoginPage from './pages/loginPage.jsx'
 import MyPage from './pages/myPage.jsx'
 import PostPage from './pages/postPage.jsx'
+import SignupPage from './pages/signupPage.jsx'
 
 // 구매자는 인스타 링크로 글 보기에 바로 들어온다. 첫 화면은 셀러 목록이 생기기 전까지 목데이터 글로 보낸다
 const router = createBrowserRouter([
@@ -16,6 +17,7 @@ const router = createBrowserRouter([
       { path: '/posts/:postId/comments', element: <CommentPage /> },
       { path: '/my', element: <MyPage /> },
       { path: '/login', element: <LoginPage /> },
+      { path: '/signup', element: <SignupPage /> },
     ],
   },
 ])

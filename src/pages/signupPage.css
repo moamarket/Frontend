@@ -1,0 +1,17 @@
+.signup-tabs {
+  display: flex;
+  border-bottom: 0.0625rem solid var(--color-line);
+}
+
+.signup-tab {
+  flex: 1;
+  padding: 0.75rem;
+  font-weight: 600;
+  color: var(--color-text-sub);
+  border-bottom: 0.125rem solid transparent;
+}
+
+.signup-tab[aria-selected='true'] {
+  color: var(--color-accent);
+  border-bottom-color: var(--color-accent);
+}
