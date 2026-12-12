@@ -1,0 +1,21 @@
+.post-images {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  margin: 1.25rem -1rem 0;
+}
+
+.post-image {
+  display: block;
+  width: 100%;
+}
+
+.post-image-empty {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  aspect-ratio: 1 / 1;
+  background: var(--color-bg-page);
+  color: var(--color-text-sub);
+  font-size: 0.875rem;
+}

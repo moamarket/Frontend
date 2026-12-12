@@ -1,0 +1,47 @@
+.post-header {
+  padding-bottom: 1rem;
+  border-bottom: 0.0625rem solid var(--color-line);
+}
+
+.post-category {
+  margin: 0 0 0.5rem;
+  font-size: 0.8125rem;
+  color: var(--color-accent);
+}
+
+.post-title {
+  margin: 0 0 1rem;
+  font-size: 1.375rem;
+  font-weight: 700;
+  line-height: 1.4;
+}
+
+.post-profile {
+  display: flex;
+  align-items: center;
+  gap: 0.625rem;
+}
+
+.post-avatar {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.25rem;
+  height: 2.25rem;
+  border-radius: 50%;
+  background: var(--color-accent-soft);
+  color: var(--color-accent);
+  font-weight: 700;
+}
+
+.post-nickname {
+  margin: 0;
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+
+.post-date {
+  margin: 0.125rem 0 0;
+  font-size: 0.75rem;
+  color: var(--color-text-sub);
+}
