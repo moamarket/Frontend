@@ -7,6 +7,8 @@ function TopBar() {
   const navigate = useNavigate()
   const location = useLocation()
   const { me } = useAuth()
+  // 로그인, 가입 화면에서는 오른쪽 링크를 숨긴다. 로그인 화면이 자기 자신으로 돌아가는 링크가 되지 않게
+  const onAuthPage = ['/login', '/signup'].includes(location.pathname)
 
   return (
     <header className="top-bar">
@@ -14,7 +16,9 @@ function TopBar() {
         ‹
       </button>
       <Link to="/" className="top-bar-title">MoA</Link>
-      {me === null ? (
+      {onAuthPage ? (
+        <span className="top-bar-side" />
+      ) : me === null ? (
         <Link to={`/login?next=${encodeURIComponent(location.pathname)}`} className="top-bar-side top-bar-my">
           로그인
         </Link>
