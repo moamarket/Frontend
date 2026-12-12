@@ -43,7 +43,12 @@ function getPost(postId) {
       nextCommentId: 1,
       nextClaimId: 1,
       comments: [],
-      products: detail.products.map((product) => ({ ...product, claim: null })),
+      // 예약중 상품은 아래 첫 댓글로 당첨을 다시 만들기 위해 판매중으로 두고 시작한다
+      products: detail.products.map((product) => ({
+        ...product,
+        status: product.status === 'RESERVED' ? 'ON_SALE' : product.status,
+        claim: null,
+      })),
     }
     // 처음 들어왔을 때 이미 달려 있는 댓글들
     writeComment(posts[postId], '초코', '1 울코트', createdAt)
