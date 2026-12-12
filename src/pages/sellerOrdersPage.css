@@ -1,0 +1,65 @@
+.orders-page {
+  padding: 1rem 0 2rem;
+}
+
+.orders-title {
+  margin: 0 0 0.75rem;
+  font-size: 1.125rem;
+}
+
+.orders-empty {
+  padding: 3rem 0;
+  text-align: center;
+  color: var(--color-text-sub);
+}
+
+.orders-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.order-card {
+  padding: 1rem 0;
+  border-bottom: 0.0625rem solid var(--color-line);
+}
+
+.order-head {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin: 0 0 0.5rem;
+}
+
+.order-status {
+  padding: 0.125rem 0.5rem;
+  border-radius: 0.25rem;
+  font-size: 0.75rem;
+}
+
+.order-reported {
+  background: var(--color-warning-soft);
+  color: var(--color-warning);
+}
+
+.order-confirmed {
+  background: var(--color-accent-soft);
+  color: var(--color-accent);
+}
+
+.order-info {
+  display: grid;
+  grid-template-columns: 4.5rem 1fr;
+  gap: 0.25rem 0.5rem;
+  margin: 0;
+  font-size: 0.875rem;
+}
+
+.order-info dt {
+  color: var(--color-text-sub);
+}
+
+.order-info dd {
+  margin: 0;
+  word-break: keep-all;
+}

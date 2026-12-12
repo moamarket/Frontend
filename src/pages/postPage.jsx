@@ -45,6 +45,7 @@ function PostPage() {
       {status === 'CLOSED' && <p className="post-closed">판매가 끝난 글이에요.</p>}
       {isMine && (
         <div className="post-seller-actions">
+          <Link to={`/seller/posts/${postId}/orders`}>주문 목록</Link>
           <Link to={`/seller/posts/${postId}/edit`}>글 수정</Link>
           {status === 'OPEN' && (
             <button type="button" onClick={handleClose} disabled={closing}>
