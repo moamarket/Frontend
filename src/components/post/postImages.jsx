@@ -6,14 +6,9 @@ function PostImages({ images }) {
 
   return (
     <div className="post-images">
-      {sortedImages.map((image) =>
-        image.url ? (
-          <img key={image.sortOrder} className="post-image" src={image.url} alt={`사진 ${image.sortOrder}`} />
-        ) : (
-          // 목데이터에는 실제 사진이 없어서 자리만 보여 준다
-          <div key={image.sortOrder} className="post-image post-image-empty">사진 {image.sortOrder}</div>
-        ),
-      )}
+      {sortedImages.map((image) => (
+        <img key={image.imageKey} className="post-image" src={image.url} alt={`사진 ${image.sortOrder}`} />
+      ))}
     </div>
   )
 }
