@@ -1,7 +1,6 @@
 import { useEffect, useState } from 'react'
 import { useParams } from 'react-router'
-import { useAuth } from '../auth/useAuth.js'
-import { fetchOrders } from '../mocks/feedServer.js'
+import { fetchOrders } from '../api/feedApi.js'
 import { formatDateTime, formatPrice } from '../utils/format.js'
 import './sellerOrdersPage.css'
 
@@ -13,19 +12,18 @@ const STATUS_LABELS = {
 // 판매자가 발송할 때 보는 주문 목록. 주소는 주문이 생긴 뒤 여기서만 보인다 (05 문서 US-5, AC-21, AC-22)
 function SellerOrdersPage() {
   const { postId } = useParams()
-  const { me } = useAuth()
   const [orders, setOrders] = useState(null)
   const [errorMessage, setErrorMessage] = useState('')
 
   useEffect(() => {
     let ignore = false
-    fetchOrders(postId, me.nickname)
+    fetchOrders(postId)
       .then((list) => !ignore && setOrders(list))
       .catch((error) => !ignore && setErrorMessage(error.message))
     return () => {
       ignore = true
     }
-  }, [postId, me])
+  }, [postId])
 
   if (errorMessage) {
     return <p className="orders-empty">{errorMessage}</p>

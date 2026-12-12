@@ -50,16 +50,18 @@ function SignupPage() {
     event.preventDefault()
     setSubmitting(true)
     setErrorMessage('')
+    // 서버는 숫자만 받는다 (01로 시작 10~11자리). 사람은 010-1234-5678처럼 쓰므로 하이픈을 뗀다
+    const phone = form.phone.replace(/\D/g, '')
     try {
       await signup(role, {
         loginId: form.loginId.trim(),
         password: form.password,
         nickname: form.nickname.trim(),
         realName: form.realName.trim(),
-        phone: form.phone.trim(),
+        phone,
         address: {
           recipientName: form.realName.trim(),
-          recipientPhone: form.phone.trim(),
+          recipientPhone: phone,
           zipCode: form.zipCode.trim(),
           address1: form.address1.trim(),
           address2: form.address2.trim(),

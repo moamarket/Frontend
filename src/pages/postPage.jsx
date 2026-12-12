@@ -5,24 +5,27 @@ import CommentBar from '../components/post/commentBar.jsx'
 import PostHeader from '../components/post/postHeader.jsx'
 import PostImages from '../components/post/postImages.jsx'
 import ProductList from '../components/post/productList.jsx'
-import { postDetails } from '../mocks/postDetail.js'
-import { closePost } from '../mocks/postServer.js'
+import { closePost } from '../api/postApi.js'
+import { usePost } from '../hooks/usePost.js'
 import { formatPrice } from '../utils/format.js'
 import './postPage.css'
 
 // 구매자가 인스타 링크로 처음 들어오는 화면. 네이버 블로그 글 보기 순서를 따른다
 function PostPage() {
   const { postId } = useParams()
-  const post = postDetails[postId]
+  const [post, setPost] = usePost(postId)
   const { me } = useAuth()
-  const [status, setStatus] = useState(post?.status)
   const [closing, setClosing] = useState(false)
 
+  if (post === undefined) {
+    return null
+  }
   if (!post) {
     return <p className="post-missing">글을 찾을 수 없어요.</p>
   }
 
   const isMine = me?.nickname === post.sellerNickname
+  const { status } = post
 
   // 판매 종료는 되돌릴 수 없고 차순위 승계도 멈추므로 한 번 더 묻는다 (D-37)
   async function handleClose() {
@@ -31,8 +34,8 @@ function PostPage() {
     }
     setClosing(true)
     try {
-      const result = await closePost(me, postId)
-      setStatus(result.status)
+      const result = await closePost(postId)
+      setPost((current) => ({ ...current, status: result.status }))
     } catch (error) {
       window.alert(error.message)
     } finally {

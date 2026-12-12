@@ -1,11 +1,10 @@
 import { useEffect, useState } from 'react'
 import { useNavigate, useParams } from 'react-router'
-import { useAuth } from '../auth/useAuth.js'
 import PhotoStrip from '../components/write/photoStrip.jsx'
 import ProductEditor from '../components/write/productEditor.jsx'
 import PublishSheet from '../components/write/publishSheet.jsx'
 import WriteToolbar from '../components/write/writeToolbar.jsx'
-import * as postServer from '../mocks/postServer.js'
+import * as postApi from '../api/postApi.js'
 import './writePage.css'
 
 const MAX_IMAGES = 10
@@ -30,7 +29,6 @@ function toRequestProducts(rows) {
 // 쓰는 동안은 작성중(DRAFT)으로 저장하고, 발행 시트에서 [판매 시작]을 눌러야 오픈한다 (03 문서 AC-1, AC-9)
 function WritePage() {
   const { postId: savedPostId } = useParams()
-  const { me } = useAuth()
   const navigate = useNavigate()
   const [loaded, setLoaded] = useState(!savedPostId)
   const [status, setStatus] = useState('DRAFT')
@@ -49,7 +47,7 @@ function WritePage() {
       return
     }
     let ignore = false
-    postServer.fetchMyPost(me, savedPostId).then(
+    postApi.fetchPost(savedPostId).then(
       (post) => {
         if (ignore) {
           return
@@ -66,7 +64,7 @@ function WritePage() {
     return () => {
       ignore = true
     }
-  }, [me, savedPostId])
+  }, [savedPostId])
 
   const productsLocked = status !== 'DRAFT'
 
@@ -77,7 +75,7 @@ function WritePage() {
     }
     for (const file of files.slice(0, room)) {
       try {
-        const uploaded = await postServer.uploadImage(file)
+        const uploaded = await postApi.uploadImage(file)
         setImages((current) => [...current, uploaded])
       } catch (error) {
         setMessage(error.message)
@@ -100,10 +98,10 @@ function WritePage() {
       products: productsLocked ? undefined : toRequestProducts(products),
     }
     if (savedPostId) {
-      await postServer.updatePost(me, savedPostId, body)
+      await postApi.updatePost(savedPostId, body)
       return savedPostId
     }
-    const created = await postServer.createPost(me, body)
+    const created = await postApi.createPost(body)
     navigate(`/seller/posts/${created.postId}/edit`, { replace: true })
     return created.postId
   }
@@ -130,7 +128,7 @@ function WritePage() {
     setSheetError('')
     try {
       const postId = await save()
-      await postServer.openPost(me, postId)
+      await postApi.openPost(postId)
       navigate(`/posts/${postId}`, { replace: true })
     } catch (error) {
       setSheetError(error.message)

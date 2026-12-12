@@ -1,5 +1,5 @@
 import { useCallback, useRef, useState } from 'react'
-import { fetchFeed } from '../mocks/feedServer.js'
+import { fetchFeed } from '../api/feedApi.js'
 import { usePolling } from './usePolling.js'
 
 const POLLING_INTERVAL_MS = 2000
@@ -12,8 +12,8 @@ function mergeComments(current, incoming) {
 }
 
 // 글 하나의 피드(댓글, 상품 상태, 진행 중 당첨)를 2초마다 받아 온다.
-// viewerNickname은 가짜 서버용. 진짜로는 서버가 세션 쿠키로 누가 보는지 안다
-export function useFeed(postId, viewerNickname) {
+// 누가 보는지(실명, 내 당첨)는 서버가 세션 쿠키로 안다
+export function useFeed(postId) {
   const [comments, setComments] = useState([])
   const [postStatus, setPostStatus] = useState(null)
   const [products, setProducts] = useState([])
@@ -33,7 +33,7 @@ export function useFeed(postId, viewerNickname) {
     try {
       let hasMore = true
       while (hasMore) {
-        const feed = await fetchFeed(postId, lastCommentIdRef.current, viewerNickname)
+        const feed = await fetchFeed(postId, lastCommentIdRef.current)
         if (feed.comments.length > 0) {
           const lastId = Math.max(...feed.comments.map((comment) => comment.commentId))
           lastCommentIdRef.current = Math.max(lastCommentIdRef.current, lastId)
@@ -48,7 +48,7 @@ export function useFeed(postId, viewerNickname) {
     } finally {
       inFlightRef.current = false
     }
-  }, [postId, viewerNickname])
+  }, [postId])
 
   usePolling(refresh, POLLING_INTERVAL_MS)
 

@@ -8,7 +8,7 @@ function PhotoStrip({ images, onRemove }) {
   return (
     <ul className="photo-strip">
       {images.map((image, index) => (
-        <li key={image.url} className="photo-strip-item">
+        <li key={image.imageKey} className="photo-strip-item">
           <img src={image.url} alt={`사진 ${index + 1}`} />
           {index === 0 && <span className="photo-strip-cover">대표</span>}
           <button type="button" className="photo-strip-remove" aria-label={`사진 ${index + 1} 빼기`} onClick={() => onRemove(index)}>

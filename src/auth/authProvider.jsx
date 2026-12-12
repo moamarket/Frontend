@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useMemo, useState } from 'react'
-import * as authServer from '../mocks/authServer.js'
+import * as authServer from '../api/authApi.js'
 import { AuthContext } from './authContext.js'
 
 // 로그인 상태를 앱 전체에 나눠 준다. 세션은 서버(쿠키)에 있고, 화면은 GET /api/me 결과만 들고 있는다.

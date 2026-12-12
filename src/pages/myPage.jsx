@@ -2,7 +2,7 @@ import { useCallback, useEffect, useState } from 'react'
 import { Link, useNavigate } from 'react-router'
 import { useAuth } from '../auth/useAuth.js'
 import AddressCard from '../components/address/addressCard.jsx'
-import * as addressServer from '../mocks/addressServer.js'
+import * as addressApi from '../api/addressApi.js'
 import './myPage.css'
 
 const MAX_ADDRESSES = 10
@@ -16,16 +16,16 @@ function MyPage() {
   const [errorMessage, setErrorMessage] = useState('')
 
   const loadAddresses = useCallback(async () => {
-    setAddresses(await addressServer.fetchAddresses(me))
-  }, [me])
+    setAddresses(await addressApi.fetchAddresses())
+  }, [])
 
   useEffect(() => {
     let ignore = false
-    addressServer.fetchAddresses(me).then((list) => !ignore && setAddresses(list))
+    addressApi.fetchAddresses().then((list) => !ignore && setAddresses(list))
     return () => {
       ignore = true
     }
-  }, [me])
+  }, [])
 
   // 버튼 하나 누르는 동안 다른 버튼을 막는다. 같은 요청을 두 번 보내도 서버 결과는 같지만 화면이 덜 흔들린다
   const runAction = async (action) => {
@@ -41,11 +41,11 @@ function MyPage() {
     }
   }
 
-  const handleSetDefault = (id) => runAction(() => addressServer.setDefaultAddress(me, id))
+  const handleSetDefault = (id) => runAction(() => addressApi.setDefaultAddress(id))
 
   const handleDelete = (id) => {
     if (window.confirm('이 배송지를 지울까요?')) {
-      runAction(() => addressServer.deleteAddress(me, id))
+      runAction(() => addressApi.deleteAddress(id))
     }
   }
 

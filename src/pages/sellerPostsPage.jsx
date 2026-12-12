@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react'
 import { Link } from 'react-router'
 import { useAuth } from '../auth/useAuth.js'
-import * as postServer from '../mocks/postServer.js'
+import * as postApi from '../api/postApi.js'
 import { formatDateTime } from '../utils/format.js'
 import './sellerPostsPage.css'
 
@@ -18,11 +18,11 @@ function SellerPostsPage() {
 
   useEffect(() => {
     let ignore = false
-    postServer.fetchMyPosts(me).then((list) => !ignore && setPosts(list))
+    postApi.fetchMyPosts().then((list) => !ignore && setPosts(list))
     return () => {
       ignore = true
     }
-  }, [me])
+  }, [])
 
   return (
     <div className="seller-posts">
