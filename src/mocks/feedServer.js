@@ -112,8 +112,6 @@ function toMyClaim(post, claim) {
   return {
     claimId: claim.claimId,
     productId: claim.productId,
-    itemNo: product.itemNo,
-    productName: product.name,
     status: claim.status,
     deadlineAt: claim.deadlineAt,
     ...SELLER_ACCOUNT,
