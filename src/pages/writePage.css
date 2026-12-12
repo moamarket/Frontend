@@ -1,0 +1,63 @@
+/* 하단 툴바에 내용이 가리지 않게 */
+.write-page {
+  padding-bottom: 5rem;
+}
+
+.write-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 0.5rem;
+  margin-bottom: 0.75rem;
+}
+
+.write-save,
+.write-publish {
+  padding: 0.5rem 0.875rem;
+  border-radius: 1rem;
+  font-size: 0.875rem;
+  font-weight: 700;
+}
+
+.write-save {
+  border: 0.0625rem solid var(--color-line);
+  color: var(--color-text-sub);
+}
+
+.write-publish {
+  background: var(--color-accent);
+  color: #ffffff;
+}
+
+.write-save:disabled,
+.write-publish:disabled {
+  opacity: 0.4;
+}
+
+.write-message {
+  margin: 0 0 0.5rem;
+  font-size: 0.8125rem;
+  color: var(--color-accent);
+}
+
+.write-title {
+  width: 100%;
+  padding: 0.75rem 0;
+  border: none;
+  border-bottom: 0.0625rem solid var(--color-line);
+  font-size: 1.375rem;
+  font-weight: 700;
+  outline: none;
+}
+
+.write-content {
+  width: 100%;
+  min-height: 12rem;
+  margin-top: 0.75rem;
+  padding: 0;
+  border: none;
+  font: inherit;
+  font-size: 1rem;
+  line-height: 1.7;
+  resize: vertical;
+  outline: none;
+}
