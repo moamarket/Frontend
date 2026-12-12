@@ -1,0 +1,30 @@
+.top-bar {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: var(--top-bar-height);
+  padding: 0 0.75rem;
+  background: var(--color-bg);
+  border-bottom: 0.0625rem solid var(--color-line);
+}
+
+.top-bar-side {
+  min-width: 2.5rem;
+  font-size: 1.5rem;
+  line-height: 1;
+}
+
+.top-bar-title {
+  font-size: 1.0625rem;
+  font-weight: 700;
+  color: var(--color-accent);
+}
+
+.top-bar-my {
+  font-size: 0.9375rem;
+  font-weight: 600;
+  text-align: right;
+}

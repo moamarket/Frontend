@@ -1,0 +1,10 @@
+.app-layout {
+  max-width: var(--max-width);
+  min-height: 100vh;
+  margin: 0 auto;
+  background: var(--color-bg);
+}
+
+.app-main {
+  padding: 1rem;
+}

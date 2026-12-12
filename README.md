@@ -9,9 +9,17 @@ MoA(인플루언서 댓글 선착순 플리마켓) 모바일 웹 화면 레포.
 | [Infra](https://github.com/moamarket/Infra) | 배포 설정 (배포 시작 때 채움) |
 
 ## 지금 상태
-- 프레임워크는 아직 안 정함. 화면은 목데이터로 먼저 만든다 (Backend `docs/requirements.md` D-42).
+- React + Vite SPA, 화면은 네이버 블로그 모바일을 닮게 (Backend D-45, `docs/decisions/ADR-010`). 화면은 목데이터로 먼저 만든다 (D-42).
 - 화면 흐름 기준: `prototype/moa-prototype.html` (브라우저로 열면 됨).
 - API 모양은 Backend `docs/features/*.md` 3장.
+
+## 실행
+```
+npm install
+npm run dev     # http://localhost:5173, /api는 localhost:8080 백엔드로 프록시
+npm run build
+npm run lint
+```
 
 ## 처음 클론했다면
 ```

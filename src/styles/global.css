@@ -1,0 +1,42 @@
+/* 색과 크기 변수. 강조색은 짙은 남색 (ADR-010, 네이버 초록은 쓰지 않음) */
+:root {
+  --color-accent: #1f2f5c;
+  --color-accent-soft: #e8ecf5;
+  --color-text: #222222;
+  --color-text-sub: #888888;
+  --color-line: #ebebeb;
+  --color-bg: #ffffff;
+  --color-bg-page: #f4f4f4;
+  --color-danger: #e5484d;
+
+  --max-width: 30rem;
+  --top-bar-height: 3rem;
+
+  font-family: -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif;
+  font-size: 100%;
+  color: var(--color-text);
+  background: var(--color-bg-page);
+  -webkit-text-size-adjust: 100%;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button {
+  font: inherit;
+  color: inherit;
+  background: none;
+  border: none;
+  padding: 0;
+  cursor: pointer;
+}
