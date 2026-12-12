@@ -1,9 +1,12 @@
-import { useParams } from 'react-router'
+import { useState } from 'react'
+import { Link, useParams } from 'react-router'
+import { useAuth } from '../auth/useAuth.js'
 import CommentBar from '../components/post/commentBar.jsx'
 import PostHeader from '../components/post/postHeader.jsx'
 import PostImages from '../components/post/postImages.jsx'
 import ProductList from '../components/post/productList.jsx'
 import { postDetails } from '../mocks/postDetail.js'
+import { closePost } from '../mocks/postServer.js'
 import { formatPrice } from '../utils/format.js'
 import './postPage.css'
 
@@ -11,13 +14,45 @@ import './postPage.css'
 function PostPage() {
   const { postId } = useParams()
   const post = postDetails[postId]
+  const { me } = useAuth()
+  const [status, setStatus] = useState(post?.status)
+  const [closing, setClosing] = useState(false)
 
   if (!post) {
     return <p className="post-missing">글을 찾을 수 없어요.</p>
   }
 
+  const isMine = me?.nickname === post.sellerNickname
+
+  // 판매 종료는 되돌릴 수 없고 차순위 승계도 멈추므로 한 번 더 묻는다 (D-37)
+  async function handleClose() {
+    if (!window.confirm('판매를 종료할까요? 종료하면 댓글을 더 받지 않아요.')) {
+      return
+    }
+    setClosing(true)
+    try {
+      const result = await closePost(me, postId)
+      setStatus(result.status)
+    } catch (error) {
+      window.alert(error.message)
+    } finally {
+      setClosing(false)
+    }
+  }
+
   return (
     <article className="post-page">
+      {status === 'CLOSED' && <p className="post-closed">판매가 끝난 글이에요.</p>}
+      {isMine && (
+        <div className="post-seller-actions">
+          <Link to={`/seller/posts/${postId}/edit`}>글 수정</Link>
+          {status === 'OPEN' && (
+            <button type="button" onClick={handleClose} disabled={closing}>
+              판매 종료
+            </button>
+          )}
+        </div>
+      )}
       <PostHeader title={post.title} sellerNickname={post.sellerNickname} openedAt={post.openedAt} />
       <PostImages images={post.images} />
       <p className="post-content">{post.content}</p>

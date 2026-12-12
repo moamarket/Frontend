@@ -1,0 +1,91 @@
+.seller-claim-panel {
+  margin: 1rem 0;
+  padding: 0.875rem 1rem;
+  border-radius: 0.75rem;
+  background: var(--color-accent-soft);
+}
+
+.seller-claim-title {
+  margin: 0;
+  font-size: 0.9375rem;
+}
+
+.seller-claim-empty {
+  margin: 0.5rem 0 0;
+  font-size: 0.8125rem;
+  color: var(--color-text-sub);
+}
+
+.seller-claim-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.seller-claim-row {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.75rem 0;
+}
+
+.seller-claim-row + .seller-claim-row {
+  border-top: 0.0625rem solid var(--color-bg);
+}
+
+.seller-claim-main {
+  flex: 1;
+  min-width: 0;
+}
+
+.seller-claim-product {
+  margin: 0;
+  font-weight: 700;
+}
+
+.seller-claim-buyer {
+  margin: 0.25rem 0 0;
+  font-size: 0.8125rem;
+}
+
+.seller-claim-buyer strong {
+  margin-left: 0.25rem;
+  color: var(--color-accent);
+}
+
+.seller-claim-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 0.375rem;
+}
+
+.seller-claim-confirm,
+.seller-claim-reject {
+  padding: 0.5rem 0.75rem;
+  border-radius: 0.375rem;
+  font-size: 0.8125rem;
+  font-weight: 700;
+}
+
+.seller-claim-confirm {
+  background: var(--color-accent);
+  color: #ffffff;
+}
+
+.seller-claim-reject {
+  border: 0.0625rem solid var(--color-danger);
+  color: var(--color-danger);
+}
+
+.seller-claim-confirm:disabled,
+.seller-claim-reject:disabled {
+  opacity: 0.5;
+}
+
+.seller-claim-waiting {
+  margin: 0;
+  font-size: 0.8125rem;
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+  color: var(--color-text-sub);
+}
