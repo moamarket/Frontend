@@ -4,10 +4,8 @@ import CommentInput from '../components/comment/commentInput.jsx'
 import CommentItem from '../components/comment/commentItem.jsx'
 import { useFeed } from '../hooks/useFeed.js'
 import { postComment } from '../mocks/feedServer.js'
+import { MY_NICKNAME } from '../mocks/me.js'
 import './commentPage.css'
-
-// 로그인은 5단계에서 붙인다. 그 전까지는 이 닉네임으로 댓글을 단다
-const MY_NICKNAME = '나'
 
 // 네이버 블로그 댓글 전체 화면. 위에서 아래로 오래된 순, 입력창은 맨 아래 고정
 function CommentPage() {
