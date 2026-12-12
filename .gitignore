@@ -4,3 +4,6 @@ dist/
 .idea/
 .vscode/
 .DS_Store
+dist-ssr
+*.local
+*.log
