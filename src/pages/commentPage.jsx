@@ -6,8 +6,8 @@ import CommentItem from '../components/comment/commentItem.jsx'
 import ClaimCard from '../components/deposit/claimCard.jsx'
 import SellerClaimPanel from '../components/deposit/sellerClaimPanel.jsx'
 import { useFeed } from '../hooks/useFeed.js'
-import { confirmDeposit, postComment, rejectDeposit, reportDeposit } from '../mocks/feedServer.js'
-import { postDetails } from '../mocks/postDetail.js'
+import { confirmDeposit, postComment, rejectDeposit, reportDeposit } from '../api/feedApi.js'
+import { usePost } from '../hooks/usePost.js'
 import './commentPage.css'
 
 // 답글(판매자 감사 댓글)은 부모 댓글 바로 아래에 오게 순서를 바꾼다. 나머지는 id 순서 그대로
@@ -26,11 +26,12 @@ function CommentPage() {
   const { postId } = useParams()
   const { me } = useAuth()
   const location = useLocation()
-  const { postStatus, comments, products, myClaims, serverOffsetMs, refresh } = useFeed(postId, me?.nickname)
+  const { postStatus, comments, products, myClaims, serverOffsetMs, refresh } = useFeed(postId)
   // 상품 번호와 이름은 글 상세에서 찾는다 (myClaims에는 productId만 온다)
-  const postProducts = postDetails[postId]?.products ?? []
+  const [post] = usePost(postId)
+  const postProducts = post?.products ?? []
   // 화면을 나누는 기준일 뿐이다. 실명과 버튼 권한은 서버가 판단한다 (05 문서 AC-16)
-  const isSeller = Boolean(me) && me.nickname === postDetails[postId]?.sellerNickname
+  const isSeller = Boolean(me) && me.nickname === post?.sellerNickname
   const scrollAfterSubmitRef = useRef(false)
 
   // 당첨 표시는 댓글이 아니라 상품의 진행 중 당첨으로 그린다. 만료, 승계로 바뀌어도 바로 반영된다 (04 문서 AC-17)
@@ -46,7 +47,7 @@ function CommentPage() {
   }, [comments.length])
 
   const handleSubmit = async (content) => {
-    const result = await postComment(postId, me.nickname, content)
+    const result = await postComment(postId, content)
     if (result.won) {
       // 당첨이면 위쪽 입금 카드를 보여 준다
       window.scrollTo({ top: 0, behavior: 'smooth' })
@@ -57,17 +58,17 @@ function CommentPage() {
   }
 
   const handleReport = async (claimId) => {
-    await reportDeposit(postId, claimId)
+    await reportDeposit(claimId)
     await refresh()
   }
 
   const handleConfirm = async (claimId) => {
-    await confirmDeposit(postId, me.nickname, claimId)
+    await confirmDeposit(claimId)
     await refresh()
   }
 
   const handleReject = async (claimId) => {
-    await rejectDeposit(postId, me.nickname, claimId)
+    await rejectDeposit(claimId)
     await refresh()
   }
 
