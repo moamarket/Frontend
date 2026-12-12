@@ -13,7 +13,7 @@ function CommentItem({ comment, activeClaim, serverOffsetMs }) {
         <div className="comment-head">
           <span className="comment-nickname">{comment.nickname}</span>
           {isOrder && <span className="comment-order-tag">주문</span>}
-          {activeClaim && <WinBadge deadlineAt={activeClaim.deadlineAt} serverOffsetMs={serverOffsetMs} />}
+          {activeClaim && <WinBadge status={activeClaim.status} deadlineAt={activeClaim.deadlineAt} serverOffsetMs={serverOffsetMs} />}
         </div>
         <p className="comment-content">{comment.content}</p>
         <time className="comment-time" dateTime={comment.createdAt}>{formatTime(comment.createdAt)}</time>

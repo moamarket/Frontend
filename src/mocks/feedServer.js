@@ -10,6 +10,9 @@ const FAKE_DELAY_MS = 150
 const BUYER_NICKNAMES = ['하늘', '봄비', '초코', '민트', '라떼', '구름']
 const CHAT_TEXTS = ['혹시 니트 사이즈 알 수 있을까요?', '와 다 예쁘네요', '코트 벌써 나갔네요 ㅠㅠ', '입금했어요!']
 
+// 판매자 계좌. 진짜로는 seller_profile에서 오고 당첨자에게만 나간다 (05 문서 AC-1)
+const SELLER_ACCOUNT = { bankName: '국민은행', accountNumber: '123456-01-234567', accountHolder: '모아언니' }
+
 const posts = {}
 
 function now() {
@@ -40,9 +43,11 @@ function getPost(postId) {
     const detail = postDetails[postId]
     const createdAt = addMinutes(now(), -3)
     posts[postId] = {
+      detail,
       nextCommentId: 1,
       nextClaimId: 1,
       comments: [],
+      claims: [],
       // 예약중 상품은 아래 첫 댓글로 당첨을 다시 만들기 위해 판매중으로 두고 시작한다
       products: detail.products.map((product) => ({
         ...product,
@@ -81,21 +86,42 @@ function writeComment(post, nickname, content, createdAt = now()) {
       status: 'WON',
       deadlineAt: addMinutes(createdAt, CLAIM_MINUTES).toISOString(),
     }
+    post.claims.push({ ...claim, productId: product.productId })
     product.status = 'RESERVED'
     product.claim = claim
   }
   return { comment, claim }
 }
 
-// 진짜 서버에서는 스케줄러가 만료와 승계를 한다 (06 문서). 여기서는 만료되면 다시 판매중으로만 돌린다
+// 진짜 서버에서는 스케줄러가 만료와 승계를 한다 (06 문서). 여기서는 만료되면 다시 판매중으로만 돌린다.
+// 입금완료 신고(REPORTED)한 당첨은 판매자가 확인할 때까지 시간 제한이 없다 (D-07)
 function expireClaims(post) {
-  post.products.forEach((product) => {
-    if (product.claim && new Date(product.claim.deadlineAt) <= now()) {
+  post.claims.forEach((claim) => {
+    if (claim.status === 'WON' && new Date(claim.deadlineAt) <= now()) {
+      claim.status = 'EXPIRED'
+      const product = post.products.find((item) => item.productId === claim.productId)
       product.claim = null
       product.status = 'ON_SALE'
     }
   })
 }
+
+// 내 당첨의 입금 정보. 당첨자 본인에게만 준다 (05 문서 AC-1)
+function toMyClaim(post, claim) {
+  const product = post.products.find((item) => item.productId === claim.productId)
+  return {
+    claimId: claim.claimId,
+    productId: claim.productId,
+    status: claim.status,
+    deadlineAt: claim.deadlineAt,
+    ...SELLER_ACCOUNT,
+    price: product.price,
+    shippingFee: post.detail.shippingFee,
+    remoteShippingFee: post.detail.remoteShippingFee,
+    order: claim.order ?? null,
+  }
+}
+
 
 // 다른 구매자들이 댓글을 다는 것처럼 보이게 가끔 댓글 하나를 만든다
 function addRandomComment(post) {
@@ -116,7 +142,8 @@ function wait(ms) {
 }
 
 // GET /api/posts/{postId}/feed?afterId=
-export async function fetchFeed(postId, afterId) {
+// viewerNickname은 진짜로는 세션 쿠키로 서버가 안다. 가짜 서버라서 인자로 받는다
+export async function fetchFeed(postId, afterId, viewerNickname) {
   await wait(FAKE_DELAY_MS)
   const post = getPost(postId)
   expireClaims(post)
@@ -135,7 +162,9 @@ export async function fetchFeed(postId, afterId) {
     products: post.products.map(({ productId, itemNo, status, claim }) => ({ productId, itemNo, status, claim })),
     comments: newComments.slice(0, PAGE_SIZE),
     hasMore: newComments.length > PAGE_SIZE,
-    myClaims: [],
+    myClaims: post.claims
+      .filter((claim) => claim.buyerNickname === viewerNickname && ['WON', 'REPORTED'].includes(claim.status))
+      .map((claim) => toMyClaim(post, claim)),
   }
 }
 
@@ -151,4 +180,34 @@ export async function postComment(postId, nickname, content) {
     won: claim !== null,
     claim,
   }
+}
+
+// POST /api/claims/{claimId}/report. 시간이 지났으면 409, 이미 신고했으면 같은 결과 (05 문서 AC-5, AC-6)
+export async function reportDeposit(postId, claimId) {
+  await wait(FAKE_DELAY_MS)
+  const post = getPost(postId)
+  expireClaims(post)
+  const claim = post.claims.find((item) => item.claimId === claimId)
+  if (!claim || claim.status === 'EXPIRED') {
+    const error = new Error('입금 시간이 지났습니다')
+    error.status = 409
+    throw error
+  }
+  if (claim.status === 'WON') {
+    const myClaim = toMyClaim(post, claim)
+    // 가짜 서버는 기본 배송지가 산간이 아니라고 본다
+    claim.order = {
+      totalAmount: myClaim.price + myClaim.shippingFee,
+      price: myClaim.price,
+      shippingFee: myClaim.shippingFee,
+      zipCode: '06236',
+      address1: '서울 강남구 테헤란로 123',
+    }
+    claim.status = 'REPORTED'
+    const product = post.products.find((item) => item.productId === claim.productId)
+    product.claim = { ...product.claim, status: 'REPORTED' }
+    writeComment(post, claim.buyerNickname, '입금완료')
+    post.comments[post.comments.length - 1].type = 'DEPOSIT_REPORT'
+  }
+  return { claimId: claim.claimId, status: claim.status, reportedAt: now().toISOString(), order: claim.order }
 }
