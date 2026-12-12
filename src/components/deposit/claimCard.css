@@ -1,0 +1,126 @@
+.claim-card {
+  margin: 1rem 0;
+  padding: 1rem;
+  border: 0.125rem solid var(--color-accent);
+  border-radius: 0.75rem;
+  background: var(--color-bg);
+}
+
+.claim-card-reported {
+  border-color: var(--color-line);
+  background: var(--color-accent-soft);
+}
+
+.claim-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+.claim-title {
+  margin: 0;
+  font-size: 1rem;
+  font-weight: 700;
+}
+
+.claim-timer {
+  margin: 0;
+  font-size: 1.5rem;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+  color: var(--color-accent);
+}
+
+.claim-timer-urgent {
+  color: var(--color-danger);
+}
+
+.claim-sub {
+  margin: 0.25rem 0 0;
+  font-size: 0.8125rem;
+  color: var(--color-text-sub);
+}
+
+.claim-account {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 0.875rem;
+  padding: 0.75rem;
+  border-radius: 0.5rem;
+  background: var(--color-bg-page);
+}
+
+.claim-account-number {
+  margin: 0;
+  font-weight: 700;
+}
+
+.claim-account-holder {
+  margin: 0.125rem 0 0;
+  font-size: 0.8125rem;
+  color: var(--color-text-sub);
+}
+
+.claim-copy {
+  padding: 0.375rem 0.75rem;
+  border: 0.0625rem solid var(--color-line);
+  border-radius: 0.375rem;
+  background: var(--color-bg);
+  font-size: 0.8125rem;
+}
+
+.claim-amounts {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 0.375rem;
+  margin: 0.875rem 0 0;
+  font-size: 0.875rem;
+}
+
+.claim-amounts dd {
+  margin: 0;
+  text-align: right;
+}
+
+.claim-total {
+  font-weight: 700;
+  color: var(--color-accent);
+}
+
+.claim-note {
+  margin: 0.5rem 0 0;
+  font-size: 0.75rem;
+  color: var(--color-text-sub);
+}
+
+.claim-address-notice {
+  margin: 1rem 0 0.5rem;
+  padding: 0.625rem;
+  border-radius: 0.5rem;
+  background: var(--color-warning-soft);
+  font-size: 0.8125rem;
+  color: var(--color-warning);
+}
+
+.claim-error {
+  margin: 0 0 0.5rem;
+  font-size: 0.8125rem;
+  color: var(--color-danger);
+}
+
+.claim-report {
+  width: 100%;
+  padding: 0.875rem;
+  border-radius: 0.5rem;
+  background: var(--color-accent);
+  color: #ffffff;
+  font-weight: 700;
+}
+
+.claim-report:disabled {
+  background: var(--color-line);
+  color: var(--color-text-sub);
+  cursor: default;
+}
