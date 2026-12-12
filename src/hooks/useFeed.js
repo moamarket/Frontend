@@ -1,5 +1,6 @@
 import { useCallback, useRef, useState } from 'react'
 import { fetchFeed } from '../mocks/feedServer.js'
+import { MY_NICKNAME } from '../mocks/me.js'
 import { usePolling } from './usePolling.js'
 
 const POLLING_INTERVAL_MS = 2000
@@ -15,6 +16,8 @@ function mergeComments(current, incoming) {
 export function useFeed(postId) {
   const [comments, setComments] = useState([])
   const [products, setProducts] = useState([])
+  // 내 당첨의 입금 정보. 당첨자 본인에게만 온다 (05 문서 AC-1)
+  const [myClaims, setMyClaims] = useState([])
   // 서버 시각 - 내 폰 시각. 카운트다운을 폰 시계가 아니라 서버 시계 기준으로 세려고 쓴다
   const [serverOffsetMs, setServerOffsetMs] = useState(0)
   const lastCommentIdRef = useRef(0)
@@ -29,13 +32,14 @@ export function useFeed(postId) {
     try {
       let hasMore = true
       while (hasMore) {
-        const feed = await fetchFeed(postId, lastCommentIdRef.current)
+        const feed = await fetchFeed(postId, lastCommentIdRef.current, MY_NICKNAME)
         if (feed.comments.length > 0) {
           const lastId = Math.max(...feed.comments.map((comment) => comment.commentId))
           lastCommentIdRef.current = Math.max(lastCommentIdRef.current, lastId)
           setComments((current) => mergeComments(current, feed.comments))
         }
         setProducts(feed.products)
+        setMyClaims(feed.myClaims)
         setServerOffsetMs(Date.parse(feed.serverTime) - Date.now())
         hasMore = feed.hasMore
       }
@@ -46,5 +50,5 @@ export function useFeed(postId) {
 
   usePolling(refresh, POLLING_INTERVAL_MS)
 
-  return { comments, products, serverOffsetMs, refresh }
+  return { comments, products, myClaims, serverOffsetMs, refresh }
 }
