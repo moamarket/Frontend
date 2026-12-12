@@ -1,0 +1,21 @@
+/* 하단 고정 입력창에 마지막 댓글이 가리지 않게 */
+.comment-page {
+  padding-bottom: 5rem;
+}
+
+.comment-page-title {
+  margin: 0;
+  padding-bottom: 0.75rem;
+  font-size: 1rem;
+  border-bottom: 0.0625rem solid var(--color-text);
+}
+
+.comment-count {
+  color: var(--color-accent);
+}
+
+.comment-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}

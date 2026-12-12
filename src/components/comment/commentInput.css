@@ -1,0 +1,39 @@
+.comment-input {
+  position: fixed;
+  bottom: 0;
+  left: 50%;
+  display: flex;
+  gap: 0.5rem;
+  width: 100%;
+  max-width: var(--max-width);
+  padding: 0.5rem 1rem calc(0.5rem + env(safe-area-inset-bottom));
+  background: var(--color-bg);
+  border-top: 0.0625rem solid var(--color-line);
+  transform: translateX(-50%);
+}
+
+/* 1rem(16px) 미만이면 iOS 사파리가 입력할 때 화면을 확대한다 */
+.comment-input-field {
+  flex: 1;
+  min-width: 0;
+  padding: 0.625rem 0.75rem;
+  border: 0.0625rem solid var(--color-line);
+  border-radius: 1.25rem;
+  font-size: 1rem;
+  outline: none;
+}
+
+.comment-input-field:focus {
+  border-color: var(--color-accent);
+}
+
+.comment-input-button {
+  padding: 0 1rem;
+  font-weight: 700;
+  color: var(--color-accent);
+}
+
+.comment-input-button:disabled {
+  color: var(--color-text-sub);
+  cursor: default;
+}
