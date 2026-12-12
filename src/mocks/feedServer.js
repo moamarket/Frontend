@@ -156,9 +156,13 @@ function getPost(postId) {
       nextClaimId: 1,
       comments: [],
       claims: [],
-      // 상태는 아래 첫 댓글들로 다시 만든다
-      products: detail.products.map((product) => ({ ...product, status: 'ON_SALE' })),
+      // 글 상세와 같은 상품 객체를 써서 글 보기 화면에도 상태가 반영되게 한다 (진짜로는 같은 DB 행)
+      products: detail.products,
     }
+    // 상태는 아래 첫 댓글들로 다시 만든다
+    post.products.forEach((product) => {
+      product.status = 'ON_SALE'
+    })
     posts[postId] = post
     if (Number(postId) === 1) {
       seedFirstPost(post)
