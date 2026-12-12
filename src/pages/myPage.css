@@ -86,3 +86,12 @@
   color: var(--color-text-sub);
   text-decoration: underline;
 }
+
+.my-seller-link {
+  display: block;
+  margin: 0 -1rem;
+  padding: 1rem;
+  border-bottom: 0.5rem solid var(--color-bg-page);
+  font-weight: 700;
+  color: var(--color-accent);
+}

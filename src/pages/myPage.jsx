@@ -66,6 +66,10 @@ function MyPage() {
         </div>
       </section>
 
+      {me.role === 'SELLER' && (
+        <Link to="/seller/posts" className="my-seller-link">내 판매 글 보기 ›</Link>
+      )}
+
       {me.sellerProfile && (
         <section className="my-section">
           <h2 className="my-section-title">입금 받을 계좌</h2>
