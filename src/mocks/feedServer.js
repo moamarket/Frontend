@@ -144,6 +144,31 @@ function makeOrder(post, claim) {
   }
 }
 
+// 입금완료 순간의 기본 배송지 복사본 (05 문서 AC-8). 판매자 주문 목록에서만 보인다 (AC-21, AC-22)
+function makeShipping(claim) {
+  return {
+    recipientName: REAL_NAMES[claim.buyerNickname] ?? claim.buyerNickname,
+    recipientPhone: `010-${String(1000 + claim.claimId).padStart(4, '0')}-5678`,
+    zipCode: '06236',
+    address1: '서울 강남구 테헤란로 123',
+    address2: `${claim.claimId}0${claim.claimId}호`,
+    deliveryNote: '문 앞에 놓아 주세요',
+  }
+}
+
+function reportClaim(post, claim, reportedAt = now()) {
+  claim.status = 'REPORTED'
+  claim.reportedAt = reportedAt.toISOString()
+  claim.order = makeOrder(post, claim)
+  claim.shipping = makeShipping(claim)
+}
+
+function confirmClaim(post, claim, confirmedAt = now()) {
+  claim.status = 'CONFIRMED'
+  claim.confirmedAt = confirmedAt.toISOString()
+  productOf(post, claim.productId).status = 'SOLD'
+}
+
 function getPost(postId) {
   if (!posts[postId]) {
     const detail = postDetails[postId]
@@ -175,13 +200,12 @@ function getPost(postId) {
 function seedFirstPost(post) {
   const createdAt = addMinutes(now(), -3)
   const sold = writeComment(post, '초코', '1 울코트', createdAt).claim
-  sold.status = 'CONFIRMED'
-  productOf(post, sold.productId).status = 'SOLD'
+  reportClaim(post, sold, createdAt)
+  confirmClaim(post, sold, createdAt)
   addComment(post, { type: 'SYSTEM', parentId: sold.commentId, nickname: post.detail.sellerNickname, content: THANKS_TEXT }, createdAt)
 
   const reported = writeComment(post, '하늘', '2 패딩 조끼', createdAt).claim
-  reported.status = 'REPORTED'
-  reported.order = makeOrder(post, reported)
+  reportClaim(post, reported, createdAt)
   addComment(post, { type: 'DEPOSIT_REPORT', nickname: '하늘', content: '입금완료' }, createdAt)
 
   writeComment(post, '봄비', '2 패딩조끼', createdAt)
@@ -308,11 +332,10 @@ export async function reportDeposit(postId, claimId) {
     throw httpError(409, '입금 시간이 지났습니다')
   }
   if (claim.status === 'WON') {
-    claim.status = 'REPORTED'
-    claim.order = makeOrder(post, claim)
+    reportClaim(post, claim)
     addComment(post, { type: 'DEPOSIT_REPORT', nickname: claim.buyerNickname, content: '입금완료' })
   }
-  return { claimId: claim.claimId, status: claim.status, reportedAt: now().toISOString(), order: claim.order }
+  return { claimId: claim.claimId, status: claim.status, reportedAt: claim.reportedAt, order: claim.order }
 }
 
 // POST /api/claims/{claimId}/confirm. 신고된 것만, 여러 번 눌러도 감사 댓글은 하나 (05 문서 AC-12, AC-13, AC-15)
@@ -321,13 +344,12 @@ export async function confirmDeposit(postId, viewerNickname, claimId) {
   const post = getPost(postId)
   const claim = sellerClaim(post, viewerNickname, claimId)
   if (claim.status === 'REPORTED') {
-    claim.status = 'CONFIRMED'
-    productOf(post, claim.productId).status = 'SOLD'
+    confirmClaim(post, claim)
     addComment(post, { type: 'SYSTEM', parentId: claim.commentId, nickname: post.detail.sellerNickname, content: THANKS_TEXT })
   } else if (claim.status !== 'CONFIRMED') {
     throw httpError(409, '입금완료 신고된 당첨만 확인할 수 있어요')
   }
-  return { claimId: claim.claimId, status: claim.status, confirmedAt: now().toISOString() }
+  return { claimId: claim.claimId, status: claim.status, confirmedAt: claim.confirmedAt }
 }
 
 // POST /api/claims/{claimId}/reject. 바로 차순위 승계, 여러 번 눌러도 승계는 한 번 (05 문서 AC-17, AC-19)
@@ -343,4 +365,31 @@ export async function rejectDeposit(postId, viewerNickname, claimId) {
     throw httpError(409, '입금완료 신고된 당첨만 처리할 수 있어요')
   }
   return { claimId: claim.claimId, status: claim.status, nextClaim }
+}
+
+// GET /api/posts/{postId}/orders. 그 글의 판매자만, 입금완료 신고된 것과 확정된 것만 (05 문서 AC-21)
+export async function fetchOrders(postId, viewerNickname) {
+  await wait(FAKE_DELAY_MS)
+  const post = getPost(postId)
+  if (viewerNickname !== post.detail.sellerNickname) {
+    throw httpError(403, '이 글의 판매자만 볼 수 있어요')
+  }
+  return post.claims
+    .filter((claim) => claim.status === 'REPORTED' || claim.status === 'CONFIRMED')
+    .map((claim) => {
+      const product = productOf(post, claim.productId)
+      return {
+        claimId: claim.claimId,
+        status: claim.status,
+        itemNo: product.itemNo,
+        productName: product.name,
+        buyerNickname: claim.buyerNickname,
+        buyerRealName: REAL_NAMES[claim.buyerNickname] ?? claim.buyerNickname,
+        totalAmount: claim.order.totalAmount,
+        shippingFee: claim.order.shippingFee,
+        ...claim.shipping,
+        reportedAt: claim.reportedAt,
+        confirmedAt: claim.confirmedAt ?? null,
+      }
+    })
 }
