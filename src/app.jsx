@@ -1,5 +1,6 @@
 import { createBrowserRouter, Navigate, RouterProvider } from 'react-router'
 import AppLayout from './components/layout/appLayout.jsx'
+import CommentPage from './pages/commentPage.jsx'
 import MyPage from './pages/myPage.jsx'
 import PostPage from './pages/postPage.jsx'
 
@@ -10,6 +11,7 @@ const router = createBrowserRouter([
     children: [
       { path: '/', element: <Navigate to="/posts/1" replace /> },
       { path: '/posts/:postId', element: <PostPage /> },
+      { path: '/posts/:postId/comments', element: <CommentPage /> },
       { path: '/my', element: <MyPage /> },
     ],
   },
