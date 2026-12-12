@@ -1,6 +1,5 @@
 import { useCallback, useRef, useState } from 'react'
 import { fetchFeed } from '../mocks/feedServer.js'
-import { MY_NICKNAME } from '../mocks/me.js'
 import { usePolling } from './usePolling.js'
 
 const POLLING_INTERVAL_MS = 2000
@@ -12,8 +11,9 @@ function mergeComments(current, incoming) {
   return [...byId.values()].sort((a, b) => a.commentId - b.commentId)
 }
 
-// 글 하나의 피드(댓글, 상품 상태, 진행 중 당첨)를 2초마다 받아 온다
-export function useFeed(postId) {
+// 글 하나의 피드(댓글, 상품 상태, 진행 중 당첨)를 2초마다 받아 온다.
+// viewerNickname은 가짜 서버용. 진짜로는 서버가 세션 쿠키로 누가 보는지 안다
+export function useFeed(postId, viewerNickname) {
   const [comments, setComments] = useState([])
   const [products, setProducts] = useState([])
   // 내 당첨의 입금 정보. 당첨자 본인에게만 온다 (05 문서 AC-1)
@@ -32,7 +32,7 @@ export function useFeed(postId) {
     try {
       let hasMore = true
       while (hasMore) {
-        const feed = await fetchFeed(postId, lastCommentIdRef.current, MY_NICKNAME)
+        const feed = await fetchFeed(postId, lastCommentIdRef.current, viewerNickname)
         if (feed.comments.length > 0) {
           const lastId = Math.max(...feed.comments.map((comment) => comment.commentId))
           lastCommentIdRef.current = Math.max(lastCommentIdRef.current, lastId)
@@ -46,7 +46,7 @@ export function useFeed(postId) {
     } finally {
       inFlightRef.current = false
     }
-  }, [postId])
+  }, [postId, viewerNickname])
 
   usePolling(refresh, POLLING_INTERVAL_MS)
 

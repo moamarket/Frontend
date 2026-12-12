@@ -19,3 +19,25 @@
   padding: 0;
   list-style: none;
 }
+
+.comment-login-bar {
+  position: fixed;
+  bottom: 0;
+  left: 50%;
+  width: 100%;
+  max-width: var(--max-width);
+  padding: 0.5rem 1rem calc(0.5rem + env(safe-area-inset-bottom));
+  background: var(--color-bg);
+  border-top: 0.0625rem solid var(--color-line);
+  transform: translateX(-50%);
+}
+
+.comment-login-button {
+  display: block;
+  padding: 0.875rem;
+  border-radius: 0.5rem;
+  background: var(--color-accent);
+  color: #ffffff;
+  font-weight: 700;
+  text-align: center;
+}
