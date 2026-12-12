@@ -65,7 +65,9 @@ function getPost(postId) {
 }
 
 function writeComment(post, nickname, content, createdAt = now()) {
-  const product = matchProduct(content, post.products)
+  // 판매자가 자기 글에 쓴 정확한 댓글은 주문이 아니라 일반 댓글이다 (04 문서 Q-2 A)
+  const isSeller = nickname === post.detail.sellerNickname
+  const product = isSeller ? null : matchProduct(content, post.products)
   const comment = {
     commentId: post.nextCommentId++,
     type: product ? 'ORDER' : 'NORMAL',
