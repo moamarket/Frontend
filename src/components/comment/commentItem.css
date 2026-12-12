@@ -67,3 +67,31 @@
   font-size: 0.75rem;
   color: var(--color-text-sub);
 }
+
+.comment-reply {
+  margin: 0 -1rem;
+  padding: 0.875rem 1rem 0.875rem 1.5rem;
+  background: var(--color-bg-page);
+}
+
+.comment-reply-mark {
+  color: var(--color-text-sub);
+}
+
+.comment-seller-tag {
+  padding: 0 0.25rem;
+  border-radius: 0.25rem;
+  background: var(--color-accent);
+  font-size: 0.6875rem;
+  color: #ffffff;
+}
+
+.comment-real-name {
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: var(--color-accent);
+}
+
+.comment-won .comment-order-tag {
+  border-color: var(--color-text-sub);
+}
