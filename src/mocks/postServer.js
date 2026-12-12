@@ -141,3 +141,13 @@ export async function openPost(me, postId) {
   }
   return { status: post.status, openedAt: post.openedAt }
 }
+
+// POST /api/posts/{postId}/close. 새 댓글을 막고, 진행 중 당첨은 끝까지 가지만 만료돼도 승계하지 않는다 (D-37)
+export async function closePost(me, postId) {
+  await wait(FAKE_DELAY_MS)
+  const post = findMine(me, postId)
+  if (post.status === 'OPEN') {
+    post.status = 'CLOSED'
+  }
+  return { status: post.status }
+}
