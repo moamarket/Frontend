@@ -9,8 +9,8 @@ export const postDetails = {
     openedAt: '2026-12-13T20:00:00',
     sellerNickname: '모아언니',
     images: [
-      { url: null, sortOrder: 1 },
-      { url: null, sortOrder: 2 },
+      { imageKey: 'seed-1.jpg', url: null, sortOrder: 1 },
+      { imageKey: 'seed-2.jpg', url: null, sortOrder: 2 },
     ],
     products: [
       { productId: 11, itemNo: 1, name: '울 코트', price: 45000, status: 'SOLD' },
